@@ -1,0 +1,36 @@
+# Config for the demo experiment. The design, outcome and assumption tables feed the
+# pre-registration. The [synthetic] table is read only by run_demo.py.
+
+[experiment]
+name = "Progress display and learning persistence (synthetic demo)"
+hypothesis = "Students who see a display of their own progress stay active longer than students who do not."
+seed = 20261210
+arms = ["control", "progress_display"]
+control_description = "The usual product with no progress display."
+treatment_description = "The usual product plus a progress display showing the student's completed lessons and their trend over time."
+population = "Students who create an account during the enrollment window."
+# registered_on = "2026-12-10"
+
+[design]
+strata = ["grade_band", "prior_use"]
+block_size = 4
+n_per_arm = 1200
+alpha = 0.05
+target_power = 0.80
+
+[outcomes]
+primary = "active_d28"
+secondary = ["active_d14", "sessions_per_week", "time_to_lapse"]
+persistence_days = [14, 28]
+active_window_days = 7
+lapse_gap_days = 7
+rate_window_days = 28
+follow_up_days = 56
+
+[assumptions]
+baseline_primary_rate = 0.40
+sd_sessions_per_week = 2.5
+
+[synthetic]
+hazard_ratio = 0.85
+session_rate_ratio = 1.05
